@@ -1,20 +1,14 @@
-"""Data classes for the user's financial profile and expenses.
-
-FinancialProfile holds the monthly numbers. Expense is one purchase or payment.
-ExpenseLedger holds all expenses and answers questions about them, such as
-"which expenses are in December 2026?".
-"""
+"""Classes for the user's financial profile and expenses."""
 # AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 from datetime import date
 
-# The three groups of the 50/30/20 budget rule.
-NEED: str = "Need"
-WANT: str = "Want"
-SAVINGS_DEBT: str = "Savings/Debt"
+NEED = "Need"
+WANT = "Want"
+SAVINGS_DEBT = "Savings/Debt"
+ALL_CATEGORIES = "All"
 
-# Every category the user can pick, and which budget group it belongs to.
-CATEGORY_GROUPS: dict[str, str] = {
+CATEGORY_GROUPS = {
     "Housing": NEED,
     "Groceries": NEED,
     "Transportation": NEED,
@@ -31,15 +25,15 @@ class FinancialProfile:
     """The user's monthly income, credit score, and savings goal."""
 
     def __init__(self, monthly_income: float, credit_score: int, savings_goal: float) -> None:
-        """Create a profile from values that have already been validated.
+        """Create a profile from values that were already checked.
 
         :param monthly_income: Take-home pay per month, in dollars.
         :param credit_score: Credit score from 300 to 850.
         :param savings_goal: How much the user wants to save per month, in dollars.
         """
-        self.__monthly_income: float = monthly_income
-        self.__credit_score: int = credit_score
-        self.__savings_goal: float = savings_goal
+        self.__monthly_income = monthly_income
+        self.__credit_score = credit_score
+        self.__savings_goal = savings_goal
 
     @property
     def monthly_income(self) -> float:
@@ -60,19 +54,18 @@ class FinancialProfile:
 class Expense:
     """One expense: when, what, which category, and how much."""
 
-    def __init__(self, expense_date: date, description: str, category: str,
-                 amount: float) -> None:
-        """Create an expense from values that have already been validated.
+    def __init__(self, expense_date: date, description: str, category: str, amount: float) -> None:
+        """Create an expense from values that were already checked.
 
         :param expense_date: The day the money was spent.
         :param description: A short note, such as "Rent".
-        :param category: One of the keys in CATEGORY_GROUPS.
+        :param category: One of the categories in CATEGORY_GROUPS.
         :param amount: How much was spent, in dollars.
         """
-        self.__expense_date: date = expense_date
-        self.__description: str = description
-        self.__category: str = category
-        self.__amount: float = amount
+        self.__expense_date = expense_date
+        self.__description = description
+        self.__category = category
+        self.__amount = amount
 
     @property
     def expense_date(self) -> date:
@@ -81,12 +74,12 @@ class Expense:
 
     @property
     def description(self) -> str:
-        """Return the expense description."""
+        """Return the description."""
         return self.__description
 
     @property
     def category(self) -> str:
-        """Return the expense category."""
+        """Return the category."""
         return self.__category
 
     @property
@@ -96,32 +89,29 @@ class Expense:
 
     @property
     def budget_group(self) -> str:
-        """Return the 50/30/20 group (Need, Want, or Savings/Debt) for this expense."""
+        """Return the 50/30/20 group for this expense: Need, Want, or Savings/Debt."""
         return CATEGORY_GROUPS[self.__category]
 
     def is_in_month(self, year: int, month: int) -> bool:
         """Return True if this expense happened in the given month.
 
-        :param year: The four-digit year.
+        :param year: The year, such as 2026.
         :param month: The month number, 1 to 12.
         """
         return self.__expense_date.year == year and self.__expense_date.month == month
 
 
 class ExpenseLedger:
-    """All of the user's expenses, with ways to filter and total them."""
+    """Holds all of the user's expenses."""
 
-    def __init__(self, expenses: list[Expense] | None = None) -> None:
-        """Create a ledger, optionally starting with expenses loaded from a file.
-
-        :param expenses: Expenses to start with. Defaults to none.
-        """
-        self.__expenses: list[Expense] = list(expenses) if expenses is not None else []
+    def __init__(self) -> None:
+        """Create an empty ledger."""
+        self.__expenses = []
 
     @property
-    def expenses(self) -> tuple[Expense, ...]:
-        """Return every expense, in the order they were added."""
-        return tuple(self.__expenses)
+    def expenses(self) -> list[Expense]:
+        """Return a copy of the list of every expense."""
+        return list(self.__expenses)
 
     def add(self, expense: Expense) -> None:
         """Add an expense to the ledger.
@@ -130,20 +120,24 @@ class ExpenseLedger:
         """
         self.__expenses.append(expense)
 
-    def filter_by_category(self, category: str | None) -> list[Expense]:
-        """Return expenses in one category (or all of them), newest first.
+    def filter_by_category(self, category: str) -> list[Expense]:
+        """Return the expenses in one category, or all of them if category is "All".
 
-        :param category: The category to keep, or None for every category.
+        :param category: The category to keep, or "All".
         """
         # TODO (my part): only keep expenses whose category matches. When
-        # category is None, keep them all. Right now every expense is returned
-        # no matter which category is picked in "Show category".
-        return sorted(self.__expenses, key=lambda expense: expense.expense_date, reverse=True)
+        # category is ALL_CATEGORIES, keep them all. Right now every expense
+        # is returned no matter which category is picked in "Show category".
+        return list(self.__expenses)
 
     def get_expenses_in_month(self, year: int, month: int) -> list[Expense]:
         """Return the expenses that happened in one month.
 
-        :param year: The four-digit year.
+        :param year: The year, such as 2026.
         :param month: The month number, 1 to 12.
         """
-        return [expense for expense in self.__expenses if expense.is_in_month(year, month)]
+        month_expenses = []
+        for expense in self.__expenses:
+            if expense.is_in_month(year, month):
+                month_expenses.append(expense)
+        return month_expenses

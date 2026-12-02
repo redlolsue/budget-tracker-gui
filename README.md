@@ -25,7 +25,7 @@ calculator.
 - Each category belongs to a 50/30/20 group: Housing, Groceries,
   Transportation, and Utilities are Needs; Dining Out, Entertainment, and
   Shopping are Wants; Savings and Debt Payment are Savings/Debt.
-- The table lists expenses newest first, with the count and total.
+- The table lists expenses in the order they were added, with the count and total.
 
 **Budget Report tab (current month)**
 - Target, amount spent, and a progress bar for each group. Needs and Wants
