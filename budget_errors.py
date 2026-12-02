@@ -1,5 +1,4 @@
 """Custom exceptions for the Budget & Credit Tracker."""
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 
 class BudgetError(Exception):

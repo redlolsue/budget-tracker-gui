@@ -3,7 +3,6 @@
 The 50/30/20 rule splits take-home income into 50% for needs, 30% for wants,
 and 20% for savings and extra debt payments.
 """
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 from finance_models import NEED, SAVINGS_DEBT, WANT, Expense, FinancialProfile
 

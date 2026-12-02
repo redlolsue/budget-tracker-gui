@@ -1,5 +1,4 @@
 """Classes for the user's financial profile and expenses."""
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 from datetime import date
 

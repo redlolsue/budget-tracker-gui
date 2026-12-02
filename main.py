@@ -1,5 +1,4 @@
 """Starts the Budget & Credit Tracker. Run it with: python main.py"""
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 import os
 import sys

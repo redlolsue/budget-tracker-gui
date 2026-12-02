@@ -1,5 +1,4 @@
 """Checks for every value typed on the keyboard."""
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 from datetime import date, datetime
 

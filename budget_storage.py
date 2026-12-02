@@ -3,7 +3,6 @@
 profile.csv has one row: monthly_income, credit_score, savings_goal
 expenses.csv has one row per expense: date, description, category, amount
 """
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 import csv
 import os

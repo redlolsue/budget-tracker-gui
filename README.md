@@ -119,10 +119,3 @@ date,description,category,amount
 ## Disclaimer
 
 Tips are general budgeting information, not professional financial advice.
-
-## AI disclosure
-
-The project idea came from a brainstorming chat with Gemini (Google AI). The
-base code was drafted with Claude, an AI assistant from Anthropic. Files that
-include AI-assisted code are marked with a comment at the top. The features
-listed under "Still to build" are mine to write.

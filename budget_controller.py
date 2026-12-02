@@ -1,5 +1,4 @@
 """Controller that connects the Qt Designer window to the budget logic."""
-# AI-assisted: initial draft generated with Claude (Anthropic AI assistant).
 
 from datetime import date
 
