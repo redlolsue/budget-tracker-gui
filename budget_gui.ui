@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>560</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>640</width>
+    <height>520</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Budget &amp; Credit Tracker</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layout_main">
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <property name="leftMargin">
+     <number>14</number>
+    </property>
+    <property name="topMargin">
+     <number>14</number>
+    </property>
+    <property name="rightMargin">
+     <number>14</number>
+    </property>
+    <property name="bottomMargin">
+     <number>14</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="label_title">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Budget &amp; Credit Tracker</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabs_main">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_profile">
+       <attribute name="title">
+        <string>Financial Profile</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_profile">
+        <item>
+         <widget class="QGroupBox" name="group_monthly_numbers">
+          <property name="title">
+           <string>Your Monthly Numbers</string>
+          </property>
+          <layout class="QFormLayout" name="layout_monthly_numbers">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_income">
+             <property name="text">
+              <string>Monthly take-home &amp;income ($):</string>
+             </property>
+             <property name="buddy">
+              <cstring>input_income</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="input_income">
+             <property name="placeholderText">
+              <string>e.g. 3200.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_credit_score">
+             <property name="text">
+              <string>&amp;Credit score (300-850):</string>
+             </property>
+             <property name="buddy">
+              <cstring>input_credit_score</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="input_credit_score">
+             <property name="placeholderText">
+              <string>e.g. 690</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_savings_goal">
+             <property name="text">
+              <string>Monthly &amp;savings goal ($):</string>
+             </property>
+             <property name="buddy">
+              <cstring>input_savings_goal</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="input_savings_goal">
+             <property name="placeholderText">
+              <string>e.g. 400.00</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_profile_buttons">
+          <item>
+           <spacer name="spacer_profile_buttons">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="button_save_profile">
+            <property name="text">
+             <string>Save Profile</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="group_credit_check">
+          <property name="title">
+           <string>Credit Score Check</string>
+          </property>
+          <layout class="QVBoxLayout" name="layout_credit_check">
+           <item>
+            <widget class="QLabel" name="label_credit_tier">
+             <property name="font">
+              <font>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Tier: not entered yet</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_credit_tip">
+             <property name="text">
+              <string>Save your profile to see tips for your credit score range.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="spacer_profile_bottom">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_expenses">
+       <attribute name="title">
+        <string>Expenses</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_expenses">
+        <item>
+         <widget class="QGroupBox" name="group_add_expense">
+          <property name="title">
+           <string>Add an Expense</string>
+          </property>
+          <layout class="QGridLayout" name="layout_add_expense">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_expense_date">
+             <property name="text">
+              <string>&amp;Date:</string>
+             </property>
+             <property name="buddy">
+              <cstring>input_expense_date</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="input_expense_date">
+             <property name="placeholderText">
+              <string>YYYY-MM-DD (blank = today)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="label_category">
+             <property name="text">
+              <string>Ca&amp;tegory:</string>
+             </property>
+             <property name="buddy">
+              <cstring>combo_category</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QComboBox" name="combo_category"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_description">
+             <property name="text">
+              <string>D&amp;escription:</string>
+             </property>
+             <property name="buddy">
+              <cstring>input_description</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="input_description">
+             <property name="maxLength">
+              <number>50</number>
+             </property>
+             <property name="placeholderText">
+              <string>e.g. Rent</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QLabel" name="label_amount">
+             <property name="text">
+              <string>&amp;Amount ($):</string>
+             </property>
+             <property name="buddy">
+              <cstring>input_amount</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3">
+            <widget class="QLineEdit" name="input_amount">
+             <property name="placeholderText">
+              <string>e.g. 45.99</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="3">
+            <widget class="QPushButton" name="button_add_expense">
+             <property name="text">
+              <string>Add Expense</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_filter">
+          <item>
+           <widget class="QLabel" name="label_filter">
+            <property name="text">
+             <string>Show category:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="combo_filter_category"/>
+          </item>
+          <item>
+           <spacer name="spacer_filter">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="table_expenses">
+          <property name="editTriggers">
+           <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionMode">
+           <enum>QAbstractItemView::SelectionMode::SingleSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+          </property>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>true</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <column>
+           <property name="text">
+            <string>Date</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Description</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Category</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Need / Want</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Amount</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="layout_expense_footer">
+          <item>
+           <widget class="QLabel" name="label_table_total">
+            <property name="text">
+             <string>Showing 0 expenses, total $0.00</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_expense_footer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="button_delete_expense">
+            <property name="text">
+             <string>Delete Selected</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_report">
+       <attribute name="title">
+        <string>Budget Report</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="layout_report">
+        <item>
+         <layout class="QHBoxLayout" name="layout_report_month">
+          <item>
+           <widget class="QLabel" name="label_report_month">
+            <property name="text">
+             <string>&amp;Month:</string>
+            </property>
+            <property name="buddy">
+             <cstring>combo_report_month</cstring>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="combo_report_month">
+            <property name="minimumSize">
+             <size>
+              <width>160</width>
+              <height>0</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spacer_report_month">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="group_plan">
+          <property name="title">
+           <string>50/30/20 Plan</string>
+          </property>
+          <layout class="QGridLayout" name="layout_plan">
+           <item row="0" column="1">
+            <widget class="QLabel" name="label_header_target">
+             <property name="font">
+              <font>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Target</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="label_header_spent">
+             <property name="font">
+              <font>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Spent</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QLabel" name="label_header_used">
+             <property name="font">
+              <font>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Used</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_needs">
+             <property name="text">
+              <string>Needs (50%)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="label_needs_target">
+             <property name="text">
+              <string>$0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QLabel" name="label_needs_spent">
+             <property name="text">
+              <string>$0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3">
+            <widget class="QProgressBar" name="bar_needs">
+             <property name="value">
+              <number>0</number>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_wants">
+             <property name="text">
+              <string>Wants (30%)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLabel" name="label_wants_target">
+             <property name="text">
+              <string>$0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="2">
+            <widget class="QLabel" name="label_wants_spent">
+             <property name="text">
+              <string>$0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="3">
+            <widget class="QProgressBar" name="bar_wants">
+             <property name="value">
+              <number>0</number>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_savings">
+             <property name="text">
+              <string>Savings &amp; Debt (20%)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLabel" name="label_savings_target">
+             <property name="text">
+              <string>$0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="2">
+            <widget class="QLabel" name="label_savings_spent">
+             <property name="text">
+              <string>$0.00</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="3">
+            <widget class="QProgressBar" name="bar_savings">
+             <property name="value">
+              <number>0</number>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_remaining">
+          <property name="font">
+           <font>
+            <pointsize>11</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Left to spend this month: $0.00</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="group_advice">
+          <property name="title">
+           <string>Tips</string>
+          </property>
+          <layout class="QVBoxLayout" name="layout_advice">
+           <item>
+            <widget class="QListWidget" name="list_advice">
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_disclaimer">
+             <property name="styleSheet">
+              <string notr="true">color: gray;</string>
+             </property>
+             <property name="text">
+              <string>Tips are general budgeting information, not professional financial advice.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="label_status">
+      <property name="text">
+       <string/>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <tabstops>
+  <tabstop>tabs_main</tabstop>
+  <tabstop>input_income</tabstop>
+  <tabstop>input_credit_score</tabstop>
+  <tabstop>input_savings_goal</tabstop>
+  <tabstop>button_save_profile</tabstop>
+  <tabstop>input_expense_date</tabstop>
+  <tabstop>combo_category</tabstop>
+  <tabstop>input_description</tabstop>
+  <tabstop>input_amount</tabstop>
+  <tabstop>button_add_expense</tabstop>
+  <tabstop>combo_filter_category</tabstop>
+  <tabstop>table_expenses</tabstop>
+  <tabstop>button_delete_expense</tabstop>
+  <tabstop>combo_report_month</tabstop>
+  <tabstop>list_advice</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
